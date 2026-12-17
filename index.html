@@ -7,33 +7,92 @@
 <title>QT Milk .ai — Trợ lý AI</title>
 <style>
 :root{--bg:#101014;--panel:#17171d;--panel2:#202027;--line:#2b2b34;--text:#f4f4f5;--muted:#a1a1aa;--accent:#c9a7ff;--accent2:#8fe3d0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;height:100vh;overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;height:100vh;height:100dvh;overflow:hidden}
 button,textarea{font:inherit}button{cursor:pointer;color:inherit}
-.app{height:100dvh;display:flex}.sidebar{width:265px;background:#141419;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:17px 13px;gap:18px;transition:.25s}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 7px 14px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#d8baff,#8fe3d0);display:grid;place-items:center;color:#19151f;font-weight:900;font-size:18px;box-shadow:0 5px 24px #c9a7ff30}.brand-name{font-weight:750;letter-spacing:-.5px;font-size:17px}.brand-name span{color:var(--accent)}
+.app{height:100dvh;display:flex;position:relative}
+.sidebar{width:265px;background:#141419;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:17px 13px;gap:18px;transition:transform .25s ease}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 7px 14px}
+.brand-left{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#d8baff,#8fe3d0);display:grid;place-items:center;color:#19151f;font-weight:900;font-size:18px;box-shadow:0 5px 24px #c9a7ff30}
+.brand-name{font-weight:750;letter-spacing:-.5px;font-size:17px}.brand-name span{color:var(--accent)}
+.close-menu{display:none;border:1px solid var(--line);background:var(--panel);border-radius:8px;width:30px;height:30px;place-items:center}
 .new-chat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;display:flex;gap:10px;align-items:center}.new-chat:hover,.side-link:hover{background:#292932}
-.side-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:0 9px;margin:2px 0 -10px}.history{overflow:auto;display:flex;flex-direction:column;gap:4px}.side-link{border:0;background:transparent;border-radius:9px;text-align:left;padding:9px 10px;color:#d4d4d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}.profile{display:flex;align-items:center;gap:10px;padding:8px}.avatar{width:31px;height:31px;border-radius:50%;background:#34303f;display:grid;place-items:center;color:#e4d4ff;font-weight:700}.profile small{display:block;color:var(--muted)}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}.model{background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 11px;color:#e4e4e7}.top-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;width:36px;height:36px}
-.chat-area{flex:1;overflow:auto;padding:34px 20px 180px}.welcome{max-width:760px;margin:9vh auto 0;text-align:center}.welcome h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.6px;line-height:1.15;margin:0 0 12px}.gradient{background:linear-gradient(90deg,#d9baff,#9ce9dc);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);margin:0 0 30px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:#e4e4e7}.suggestion b{display:block;font-size:14px;margin-bottom:3px}.suggestion span{color:var(--muted);font-size:12px}
-.messages{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:24px}.message{display:flex;gap:12px;align-items:flex-start}.message.user{justify-content:flex-end}.message .bubble{max-width:min(680px,88%);padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant .bubble{padding-left:0}.user .bubble{background:#292832;border:1px solid #393744}.msg-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:linear-gradient(135deg,#d8baff,#8fe3d0);color:#19151f;font-weight:900;display:grid;place-items:center;font-size:12px}.assistant .bubble p{margin:0 0 10px}.assistant .bubble p:last-child{margin-bottom:0}
-.composer-wrap{position:absolute;bottom:0;left:0;right:0;padding:22px 20px 16px;background:linear-gradient(180deg,transparent,var(--bg) 24%)}.composer{max-width:790px;margin:auto;background:#1b1b22;border:1px solid #41404b;border-radius:22px;padding:12px 13px 9px;box-shadow:0 12px 45px #0005}.composer textarea{width:100%;resize:none;max-height:180px;min-height:32px;border:0;outline:0;background:transparent;color:var(--text);padding:4px 7px}.composer textarea::placeholder{color:#8b8b96}.composer-tools{display:flex;align-items:center;justify-content:space-between;padding:5px 2px 0}.tool-left{display:flex;gap:7px}.tool{border:0;background:transparent;color:var(--muted);padding:6px 8px;border-radius:8px;font-size:13px}.tool:hover{background:#30303a;color:white}.send{border:0;background:#eee6ff;color:#21172d;border-radius:12px;width:36px;height:36px;font-size:18px;font-weight:800}.hint{text-align:center;color:#777783;font-size:11px;margin:9px auto 0}
-.mobile-menu{display:none}
-@media(max-width:700px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-100%);box-shadow:15px 0 40px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-grid;place-items:center}.topbar{padding:0 13px}.chat-area{padding:20px 14px 175px}.welcome{margin-top:10vh}.suggestions{grid-template-columns:1fr}.composer-wrap{padding:12px 10px 12px}.brand{padding-bottom:5px}}
+.side-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:0 9px;margin:2px 0 -10px}
+.history{overflow:auto;display:flex;flex-direction:column;gap:4px}
+.side-link{border:0;background:transparent;border-radius:9px;text-align:left;padding:9px 10px;color:#d4d4d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-link.active{background:#24242d;color:#fff}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+.profile{display:flex;align-items:center;gap:10px;padding:8px}
+.avatar{width:31px;height:31px;border-radius:50%;background:#34303f;display:grid;place-items:center;color:#e4d4ff;font-weight:700}
+.profile small{display:block;color:var(--muted)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.model{background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 11px;color:#e4e4e7}
+.top-actions{display:flex;gap:8px}
+.icon-btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;width:36px;height:36px;display:inline-grid;place-items:center}
+.chat-area{flex:1;overflow:auto;padding:34px 20px 180px}
+.welcome{max-width:760px;margin:9vh auto 0;text-align:center}
+.welcome h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.6px;line-height:1.15;margin:0 0 12px}
+.gradient{background:linear-gradient(90deg,#d9baff,#9ce9dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{color:var(--muted);margin:0 0 30px}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:#e4e4e7}.suggestion:hover{border-color:#444452;background:#1c1c24}
+.suggestion b{display:block;font-size:14px;margin-bottom:3px}.suggestion span{color:var(--muted);font-size:12px}
+.messages{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.message{display:flex;gap:12px;align-items:flex-start}.message.user{justify-content:flex-end}
+.message .bubble{max-width:min(680px,88%);padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant .bubble{padding-left:0}.user .bubble{background:#292832;border:1px solid #393744}
+.msg-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:linear-gradient(135deg,#d8baff,#8fe3d0);color:#19151f;font-weight:900;display:grid;place-items:center;font-size:12px}
+.assistant .bubble p{margin:0 0 10px}.assistant .bubble p:last-child{margin-bottom:0}
+.composer-wrap{position:absolute;bottom:0;left:0;right:0;padding:22px 20px 16px;background:linear-gradient(180deg,transparent,var(--bg) 28%);pointer-events:none}
+.composer,.hint{pointer-events:auto}
+.composer{max-width:790px;margin:auto;background:#1b1b22;border:1px solid #41404b;border-radius:22px;padding:12px 13px 9px;box-shadow:0 12px 45px #0005}
+.composer textarea{width:100%;resize:none;max-height:180px;min-height:32px;border:0;outline:0;background:transparent;color:var(--text);padding:4px 7px}
+.composer textarea::placeholder{color:#8b8b96}
+.composer-tools{display:flex;align-items:center;justify-content:space-between;padding:5px 2px 0}
+.tool-left{display:flex;gap:7px}
+.tool{border:0;background:transparent;color:var(--muted);padding:6px 8px;border-radius:8px;font-size:13px}.tool:hover{background:#30303a;color:white}
+.send{border:0;background:#eee6ff;color:#21172d;border-radius:12px;width:36px;height:36px;font-size:18px;font-weight:800;display:grid;place-items:center}
+.hint{text-align:center;color:#777783;font-size:11px;margin:9px auto 0}
+.mobile-menu,.backdrop{display:none}
+@media(max-width:700px){
+  .sidebar{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-100%);box-shadow:15px 0 40px #0008}
+  .sidebar.open{transform:translateX(0)}
+  .backdrop.open{display:block;position:fixed;inset:0;background:#0008;z-index:4}
+  .mobile-menu,.close-menu{display:inline-grid;place-items:center}
+  .topbar{padding:0 13px}
+  .chat-area{padding:20px 14px 175px}
+  .welcome{margin-top:6vh}
+  .suggestions{grid-template-columns:1fr}
+  .composer-wrap{padding:12px 10px 12px}
+  .brand{padding-bottom:5px}
+}
 </style>
 </head>
 <body>
 <div class="app">
+<div class="backdrop" id="backdrop"></div>
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">Q</div><div class="brand-name">QT Milk <span>.ai</span></div></div>
+  <div class="brand">
+    <div class="brand-left"><div class="logo">Q</div><div class="brand-name">QT Milk <span>.ai</span></div></div>
+    <button class="close-menu" id="closeMenuBtn" aria-label="Đóng menu">✕</button>
+  </div>
   <button class="new-chat" id="newChat">＋ <span>Cuộc trò chuyện mới</span></button>
   <div class="side-label">Gần đây</div>
-  <div class="history" id="history"><button class="side-link">Chào mừng đến QT Milk .ai</button></div>
+  <div class="history" id="history"><button class="side-link active" id="defaultLink">Chào mừng đến QT Milk .ai</button></div>
   <div class="side-bottom"><div class="profile"><div class="avatar">QT</div><div><b>Khách sử dụng</b><small>Gói trải nghiệm</small></div></div></div>
 </aside>
 <main class="main">
   <header class="topbar">
-    <div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><button class="model">QT Milk AI <span style="color:var(--muted)">⌄</span></button></div>
-    <div class="top-actions"><button class="icon-btn" title="Chia sẻ" id="shareBtn">↗</button><button class="icon-btn" title="Thông tin" id="infoBtn">ⓘ</button></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Mở menu">☰</button>
+      <button class="model" id="modelBtn">QT Milk AI <span style="color:var(--muted)">⌄</span></button>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" title="Chia sẻ" id="shareBtn" aria-label="Chia sẻ">↗</button>
+      <button class="icon-btn" title="Thông tin" id="infoBtn" aria-label="Thông tin">ⓘ</button>
+    </div>
   </header>
   <section class="chat-area" id="chatArea">
     <div class="welcome" id="welcome">
@@ -51,25 +110,179 @@ button,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <div class="composer-wrap">
     <div class="composer">
       <textarea id="prompt" rows="1" placeholder="Nhắn tin cho QT Milk .ai..."></textarea>
-      <div class="composer-tools"><div class="tool-left"><button class="tool" id="attachBtn">＋ Tệp đính kèm</button><button class="tool" id="modeBtn">◈ Công cụ</button></div><button class="send" id="sendBtn" aria-label="Gửi">↑</button></div>
+      <div class="composer-tools">
+        <div class="tool-left">
+          <button class="tool" id="attachBtn">＋ Tệp đính kèm</button>
+          <button class="tool" id="modeBtn">◈ Công cụ</button>
+        </div>
+        <button class="send" id="sendBtn" aria-label="Gửi">↑</button>
+      </div>
     </div>
     <div class="hint">QT Milk .ai có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.</div>
   </div>
 </main>
 </div>
 <script>
-const promptBox=document.getElementById('prompt'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),chatArea=document.getElementById('chatArea'),historyBox=document.getElementById('history');
-function addMessage(role,text){const row=document.createElement('div');row.className='message '+role; if(role==='assistant'){const av=document.createElement('div');av.className='msg-avatar';av.textContent='QT';row.appendChild(av)}const bubble=document.createElement('div');bubble.className='bubble';const p=document.createElement('p');p.textContent=text;bubble.appendChild(p);row.appendChild(bubble);messages.appendChild(row);chatArea.scrollTop=chatArea.scrollHeight}
-function replyFor(text){const t=text.toLowerCase();if(/xin chào|chào|hello/.test(t))return'Xin chào! Mình là QT Milk .ai. Hôm nay mình có thể hỗ trợ bạn học tập, sáng tạo, viết nội dung hoặc lên kế hoạch. Bạn muốn bắt đầu với việc gì?';if(/bài hát|viết nhạc|sáng tác/.test(t))return'Mình có thể cùng bạn phát triển một ca khúc mới. Hãy bắt đầu từ chủ đề, thể loại, cảm xúc và câu chuyện mà bạn muốn truyền tải.\\n\\nLưu ý: Đây hiện là bản giao diện demo; để tạo câu trả lời AI thực sự, bạn cần kết nối máy chủ AI qua API.';if(/website|trang web|html|code/.test(t))return'Mình có thể giúp bạn lập cấu trúc website, thiết kế giao diện và viết mã HTML, CSS, JavaScript. Hãy mô tả mục tiêu và những tính năng bạn cần.\\n\\nĐây là phản hồi minh họa của bản demo, chưa kết nối mô hình AI trực tuyến.';return'Cảm ơn bạn đã gửi câu hỏi! QT Milk .ai hiện đang chạy ở chế độ giao diện demo nên chưa có mô hình AI trực tuyến để xử lý nội dung tự do.\\n\\nBạn có thể kết nối API AI ở phía máy chủ để biến giao diện này thành chatbot hoạt động thực tế. Không đặt API key trực tiếp trong mã HTML công khai.'}
-function send(){const text=promptBox.value.trim();if(!text)return;welcome.style.display='none';addMessage('user',text);promptBox.value='';promptBox.style.height='auto';setTimeout(()=>addMessage('assistant',replyFor(text)),350);const b=document.createElement('button');b.className='side-link';b.textContent=text.length>27?text.slice(0,27)+'…':text;historyBox.prepend(b)}
-document.getElementById('sendBtn').addEventListener('click',send);promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});promptBox.addEventListener('input',()=>{promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,180)+'px'});
-document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.prompt;send()}));
-document.getElementById('newChat').onclick=()=>{messages.innerHTML='';welcome.style.display='block';promptBox.value='';document.getElementById('sidebar').classList.remove('open')};
-document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
-document.getElementById('infoBtn').onclick=()=>alert('QT Milk .ai — bản giao diện demo. Chưa kết nối máy chủ AI.');
-document.getElementById('shareBtn').onclick=()=>{if(navigator.share)navigator.share({title:'QT Milk .ai',text:'Trải nghiệm giao diện QT Milk .ai'}).catch(()=>{});else alert('Bạn có thể sao chép địa chỉ trang web để chia sẻ.')};
-document.getElementById('attachBtn').onclick=()=>alert('Tính năng tải tệp sẽ được bổ sung khi kết nối backend.');
-document.getElementById('modeBtn').onclick=()=>alert('Khu vực công cụ đang ở chế độ demo.');
+const promptBox = document.getElementById('prompt');
+const messages = document.getElementById('messages');
+const welcome = document.getElementById('welcome');
+const chatArea = document.getElementById('chatArea');
+const historyBox = document.getElementById('history');
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('backdrop');
+
+let chats = [];
+let currentChatId = null;
+let replyTimer = null;
+
+function setMenuOpen(open) {
+  sidebar.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+}
+
+function appendMessageDOM(role, text) {
+  const row = document.createElement('div');
+  row.className = 'message ' + role;
+  if (role === 'assistant') {
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = 'QT';
+    row.appendChild(av);
+  }
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  const p = document.createElement('p');
+  p.textContent = text;
+  bubble.appendChild(p);
+  row.appendChild(bubble);
+  messages.appendChild(row);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function renderHistory() {
+  historyBox.innerHTML = '';
+  if (chats.length === 0) {
+    const def = document.createElement('button');
+    def.className = 'side-link active';
+    def.textContent = 'Chào mừng đến QT Milk .ai';
+    def.onclick = () => startNewChat();
+    historyBox.appendChild(def);
+    return;
+  }
+  chats.forEach(chat => {
+    const btn = document.createElement('button');
+    btn.className = 'side-link' + (chat.id === currentChatId ? ' active' : '');
+    btn.textContent = chat.title;
+    btn.onclick = () => loadChat(chat.id);
+    historyBox.appendChild(btn);
+  });
+}
+
+function loadChat(id) {
+  clearTimeout(replyTimer);
+  const chat = chats.find(c => c.id === id);
+  if (!chat) return;
+  currentChatId = id;
+  welcome.style.display = 'none';
+  messages.innerHTML = '';
+  chat.messages.forEach(m => appendMessageDOM(m.role, m.text));
+  renderHistory();
+  setMenuOpen(false);
+}
+
+function startNewChat() {
+  clearTimeout(replyTimer);
+  currentChatId = null;
+  messages.innerHTML = '';
+  welcome.style.display = 'block';
+  promptBox.value = '';
+  promptBox.style.height = 'auto';
+  renderHistory();
+  setMenuOpen(false);
+}
+
+function replyFor(text) {
+  const t = text.toLowerCase();
+  if (/xin chào|chào|hello/.test(t)) {
+    return 'Xin chào! Mình là QT Milk .ai. Hôm nay mình có thể hỗ trợ bạn học tập, sáng tạo, viết nội dung hoặc lên kế hoạch. Bạn muốn bắt đầu với việc gì?';
+  }
+  if (/bài hát|viết nhạc|sáng tác/.test(t)) {
+    return 'Mình có thể cùng bạn phát triển một ca khúc mới. Hãy bắt đầu từ chủ đề, thể loại, cảm xúc và câu chuyện mà bạn muốn truyền tải.\n\nLưu ý: Đây hiện là bản giao diện demo; để tạo câu trả lời AI thực sự, bạn cần kết nối máy chủ AI qua API.';
+  }
+  if (/website|trang web|html|code/.test(t)) {
+    return 'Mình có thể giúp bạn lập cấu trúc website, thiết kế giao diện và viết mã HTML, CSS, JavaScript. Hãy mô tả mục tiêu và những tính năng bạn cần.\n\nĐây là phản hồi minh họa của bản demo, chưa kết nối mô hình AI trực tuyến.';
+  }
+  return 'Cảm ơn bạn đã gửi câu hỏi! QT Milk .ai hiện đang chạy ở chế độ giao diện demo nên chưa có mô hình AI trực tuyến để xử lý nội dung tự do.\n\nBạn có thể kết nối API AI ở phía máy chủ để biến giao diện này thành chatbot hoạt động thực tế. Không đặt API key trực tiếp trong mã HTML công khai.';
+}
+
+function send() {
+  const text = promptBox.value.trim();
+  if (!text) return;
+
+  if (!currentChatId) {
+    const newId = Date.now();
+    const title = text.length > 27 ? text.slice(0, 27) + '…' : text;
+    chats.unshift({ id: newId, title, messages: [] });
+    currentChatId = newId;
+  }
+
+  const targetChat = chats.find(c => c.id === currentChatId);
+  targetChat.messages.push({ role: 'user', text });
+
+  welcome.style.display = 'none';
+  appendMessageDOM('user', text);
+  renderHistory();
+
+  promptBox.value = '';
+  promptBox.style.height = 'auto';
+
+  const targetId = currentChatId;
+  clearTimeout(replyTimer);
+  replyTimer = setTimeout(() => {
+    const reply = replyFor(text);
+    const chat = chats.find(c => c.id === targetId);
+    if (chat) chat.messages.push({ role: 'assistant', text: reply });
+    if (currentChatId === targetId) {
+      appendMessageDOM('assistant', reply);
+    }
+  }, 350);
+}
+
+document.getElementById('sendBtn').addEventListener('click', send);
+promptBox.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    send();
+  }
+});
+promptBox.addEventListener('input', () => {
+  promptBox.style.height = 'auto';
+  promptBox.style.height = Math.min(promptBox.scrollHeight, 180) + 'px';
+});
+document.querySelectorAll('.suggestion').forEach(b => {
+  b.addEventListener('click', () => {
+    promptBox.value = b.dataset.prompt;
+    send();
+  });
+});
+
+document.getElementById('newChat').onclick = startNewChat;
+document.getElementById('defaultLink').onclick = startNewChat;
+document.getElementById('menuBtn').onclick = () => setMenuOpen(!sidebar.classList.contains('open'));
+document.getElementById('closeMenuBtn').onclick = () => setMenuOpen(false);
+backdrop.onclick = () => setMenuOpen(false);
+
+document.getElementById('modelBtn').onclick = () => alert('Đang sử dụng phiên bản giao diện demo QT Milk AI.');
+document.getElementById('infoBtn').onclick = () => alert('QT Milk .ai — bản giao diện demo. Chưa kết nối máy chủ AI.');
+document.getElementById('shareBtn').onclick = () => {
+  if (navigator.share) {
+    navigator.share({ title: 'QT Milk .ai', text: 'Trải nghiệm giao diện QT Milk .ai' }).catch(() => {});
+  } else {
+    alert('Bạn có thể sao chép địa chỉ trang web để chia sẻ.');
+  }
+};
+document.getElementById('attachBtn').onclick = () => alert('Tính năng tải tệp sẽ được bổ sung khi kết nối backend.');
+document.getElementById('modeBtn').onclick = () => alert('Khu vực công cụ đang ở chế độ demo.');
 </script>
 </body>
 </html>
