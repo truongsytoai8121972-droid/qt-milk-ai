@@ -1,2 +1,1 @@
-# --QT-Milk-AI
-QT Milk .ai - AI Assistant
+#qt-milk-ai
